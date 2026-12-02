@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "822380313945",
+    "project_id": "trade-app-25e2c",
+    "storage_bucket": "trade-app-25e2c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:822380313945:android:58978478fef0cc8d2d6048",
+        "android_client_info": {
+          "package_name": "com.example.tradeinfo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCX-plaOkGl3wcxKnYMZUhYPAMWPM8dlY8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
