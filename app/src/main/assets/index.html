@@ -61,7 +61,7 @@ label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)
 #toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);background:#fff;color:#06101c;padding:9px 16px;border-radius:99px;font-weight:700;opacity:0;transition:.25s;z-index:9;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style></head>
 <body class="t-ov">
-<header><div><h1 id="title"></h1><small id="sub"></small></div><button id="exp">Export</button></header>
+<header><div><h1 id="title"></h1><small id="sub"></small></div><div style="display:flex;gap:8px"><button id="acct" style="display:none"></button><button id="exp">Export</button></div></header>
 <main id="view"></main>
 <button id="fab" aria-label="Add entry">+</button>
 <nav><button data-tab="ov"><span>◉</span>Overview</button><button data-tab="sale"><span>▲</span>Sales</button><button data-tab="buy"><span>▼</span>Purchases</button></nav>
@@ -151,5 +151,14 @@ document.addEventListener('change',e=>{const k=e.target.dataset.tg;if(k){db.t[k]
 $('#fab').onclick=()=>sheet(true);$('#sh').onclick=e=>{if(e.target.id==='sh')sheet(false)};$('#exp').onclick=exportData;$('#q').oninput=$('#p').oninput=tot;
 $('#f').onsubmit=e=>{e.preventDefault();db.e.push({id:Date.now()+Math.floor(Math.random()*1000),t:type,date:$('#d').value,cat:$('#c').value.trim(),item:$('#i').value.trim(),qty:+$('#q').value,price:+$('#p').value});
  save();['#q','#p','#i'].forEach(s=>$(s).value='');sheet(false);toast((type==='sale'?'Sale':'Purchase')+' saved');render()};
-load();render();
+function acct(){const b=$('#acct');let u=null;try{if(br()&&Android.user){const x=Android.user();u=x?JSON.parse(x):null}}catch(e){}
+ b.style.display=br()?'':'none';b.dataset.in=u?'1':'';b.textContent=u?'☁ '+((u.name||u.email||'Synced').split(' ')[0]):'Sign in to sync'}
+let so=0;$('#acct').onclick=()=>{if($('#acct').dataset.in){if(so){so=0;Android.signOut()}else{so=1;toast('Tap again to sign out');setTimeout(()=>so=0,3000)}}else Android.signIn()};
+window.onUser=acct;
+window.onCloud=(j,first)=>{let c=null;try{c=JSON.parse(j)}catch(e){}
+ if(!c||!c.e){if(first&&db.e.length)save();return}
+ if(first){const ids=new Set(c.e.map(r=>r.id));db.e=c.e.concat(db.e.filter(r=>!ids.has(r.id)));db.t=Object.assign({sale:0,buy:0},db.t,c.t);save()}
+ else{db=c;db.t=db.t||{sale:0,buy:0};try{Android.saveLocal(JSON.stringify(db))}catch(e){}}
+ render()};
+load();render();acct();
 </script></body></html>
