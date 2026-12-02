@@ -12,7 +12,20 @@
           "package_name": "com.example.tradeinfo"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "822380313945-mmlpqhs4pe15di8v0jpk8kg8ursbgnad.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tradeinfo",
+            "certificate_hash": "ae44b700a03b74fff75b562b7a8d83d670cc7c81"
+          }
+        },
+        {
+          "client_id": "822380313945-uujs6ph3bgn7uk74dts18ltb56ur85jk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCX-plaOkGl3wcxKnYMZUhYPAMWPM8dlY8"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "822380313945-uujs6ph3bgn7uk74dts18ltb56ur85jk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }
