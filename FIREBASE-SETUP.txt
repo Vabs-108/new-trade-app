@@ -1,0 +1,14 @@
+LIVE SYNC SETUP (do this BEFORE the build)
+SHA-1 of this app's fixed signing key (paste into Firebase):
+AE:44:B7:00:A0:3B:74:FF:F7:5B:56:2B:7A:8D:83:D6:70:CC:7C:81
+Package name: com.example.tradeinfo
+
+Firestore rules:
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
